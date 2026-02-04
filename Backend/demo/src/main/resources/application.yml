@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: demo
+  
+  main:
+    allow-circular-references: true
+
+  # Disable DevTools auto-restart
+  devtools:
+    restart:
+      enabled: false
+
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/library_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+
+  # Mail Configuration - Gmail SMTP
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: tienguyen2k4@gmail.com
+    password: aeffzmkkcbvukzdg
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+    default-encoding: UTF-8
+
+  # OAuth2 Configuration - Google Login
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+# JWT Configuration
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration: 3600000 # 1 hour in milliseconds
+
+# OTP Configuration
+otp:
+  expiry-minutes: 5
+  max-attempts: 5
+  resend-cooldown-seconds: 60
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:5173,http://localhost:5174
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Logging
+logging:
+  level:
+    com.nguyenvantien.demo: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# VNPay Configuration
+vnpay:
+  tmnCode: 5QDI53SR
+  hashSecret: CHKRVDWUFPD27UWRMNJSPSZM3RP69SQN
+  url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+  returnUrl: http://localhost:8080/api/payment/vnpay-return
